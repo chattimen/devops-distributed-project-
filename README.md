@@ -1,37 +1,49 @@
-# Horizon Saga Distributed System
+# Chatti's Distributed Order System
 
-This project implements a production-like microservices architecture using gRPC, PostgreSQL, Docker, and GitHub Actions.
+**Author:** Imen Chatti  
+**Project:** Gourmet-Go — Full Stack + DevOps  
 
-## Components
-- `order-orchestrator`: Saga orchestrator service with REST UI API and gRPC orchestration.
-- `order-service`: order state storage service.
-- `kitchen-service`: kitchen ticket creation and cancellation service.
-- `accounting-service`: payment authorization service.
-- `order-common`: shared protobuf definitions.
-- `ui`: simple browser UI page.
+A production-like distributed food ordering system built with:
+- **Microservices** (Order, Kitchen, Accounting, Orchestrator)
+- **gRPC** inter-service communication
+- **Saga Orchestration Pattern** with compensation
+- **PostgreSQL** databases (one per service)
+- **Docker & Docker Compose** deployment
+- **GitHub Actions** CI/CD pipeline
+- **React-free UI** (single HTML file, served via Nginx)
 
-## Running Locally
-1. Build the project:
-   ```bash
-   mvn clean package -DskipTests
-   ```
-2. Start development containers:
-   ```bash
-   docker-compose -f docker-compose.dev.yml up --build
-   ```
-3. Open `ui/index.html` in your browser and use the REST API at `http://localhost:8080`.
+## Architecture
+UI (Nginx :8081)
+│ REST
+Orchestrator (:8080)
+├─ gRPC → Order Service (:50051) ── order-db (PostgreSQL)
+├─ gRPC → Kitchen Service (:50052) ── kitchen-db (PostgreSQL)
+└─ gRPC → Accounting Service (:50053) ── account-db (PostgreSQL)
 
-## Production Compose
-Use `docker-compose.prod.yml` to run the setup with published images:
+## Run with Docker Compose
+
 ```bash
-docker-compose -f docker-compose.prod.yml up
+docker-compose up
 ```
 
-## CI/CD
-The GitHub Actions workflow builds the Maven modules, packages artifacts, builds Docker images, and pushes them to Docker Hub using secrets:
-- `DOCKERHUB_USERNAME`
-- `DOCKERHUB_TOKEN`
+Then open: http://localhost:8081
 
-## Saga Behavior
-- Happy path: order is created as `APPROVAL_PENDING`, kitchen ticket created, payment authorized, order approved.
-- Compensation path: if payment fails, kitchen ticket is cancelled and order state is updated to `REJECTED`.
+## Docker Hub Images
+
+- `chatti/chatti-order-service:latest`
+- `chatti/chatti-kitchen-service:latest`
+- `chatti/chatti-accounting-service:latest`
+- `chatti/chatti-order-orchestrator:latest`
+
+## CI/CD
+
+GitHub Actions pipeline (`.github/workflows/ci.yml`):
+1. Build with Maven
+2. Package JARs
+3. Build Docker images
+4. Push to Docker Hub
+
+## Workflow
+
+**Happy Path:** Create order → Kitchen ticket → Authorize payment → APPROVED  
+**Compensation:** Payment fails → Reject ticket → Order REJECTED

@@ -27,7 +27,10 @@ services:
       - accounting-db-data:/var/lib/postgresql/data
 
   order-service:
-    build: ./order-service
+    image: chatti-dev-order-service:latest
+    build:
+      context: ./order-service
+      dockerfile: Containerfile
     depends_on:
       - order-db
     environment:
@@ -40,7 +43,10 @@ services:
       - 50051:50051
 
   kitchen-service:
-    build: ./kitchen-service
+    image: chatti-dev-kitchen-service:latest
+    build:
+      context: ./kitchen-service
+      dockerfile: Containerfile
     depends_on:
       - kitchen-db
     environment:
@@ -53,7 +59,10 @@ services:
       - 50052:50052
 
   accounting-service:
-    build: ./accounting-service
+    image: chatti-dev-accounting-service:latest
+    build:
+      context: ./accounting-service
+      dockerfile: Containerfile
     depends_on:
       - accounting-db
     environment:
@@ -66,7 +75,10 @@ services:
       - 50053:50053
 
   order-orchestrator:
-    build: ./order-orchestrator
+    image: chatti-dev-order-orchestrator:latest
+    build:
+      context: ./order-orchestrator
+      dockerfile: Containerfile
     depends_on:
       - order-service
       - kitchen-service

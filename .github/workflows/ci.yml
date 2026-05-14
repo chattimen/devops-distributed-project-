@@ -1,4 +1,4 @@
-name: CI/CD Pipeline
+name: Chatti CI/CD Pipeline
 
 on:
   push:
@@ -39,7 +39,7 @@ jobs:
           context: ./order-service
           file: ./order-service/Containerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/order-service:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/chatti-order-service:latest
 
       - name: Build and Push Kitchen Service
         uses: docker/build-push-action@v6
@@ -47,7 +47,7 @@ jobs:
           context: ./kitchen-service
           file: ./kitchen-service/Containerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/kitchen-service:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/chatti-kitchen-service:latest
 
       - name: Build and Push Accounting Service
         uses: docker/build-push-action@v6
@@ -55,7 +55,7 @@ jobs:
           context: ./accounting-service
           file: ./accounting-service/Containerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/accounting-service:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/chatti-accounting-service:latest
 
       - name: Build and Push Order Orchestrator
         uses: docker/build-push-action@v6
@@ -63,4 +63,4 @@ jobs:
           context: ./order-orchestrator
           file: ./order-orchestrator/Containerfile
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/order-orchestrator:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/chatti-order-orchestrator:latest

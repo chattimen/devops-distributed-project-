@@ -11,8 +11,8 @@
     </parent>
 
 
-    <groupId>org.project</groupId>
-    <artifactId>Orchestrator</artifactId>
+    <groupId>com.imenchatti</groupId>
+    <artifactId>chatti-orchestrator</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
